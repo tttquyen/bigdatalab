@@ -1,6 +1,9 @@
 # Cấu hình chấm tự động CT482 — sửa rồi chạy: python3 cham_bai.py cham --buoi 0 1 2
 tien_to_repo   = "ct482"                 # chỉ chấm repo có tên chứa chuỗi này (không phân biệt hoa thường)
 bo_qua         = ["ttoquyen-tran/ct482-2480"]   # repo thử của GV, repo không phải bài nộp
+# Chấm thêm repo GV đọc được nhưng chưa là collaborator (repo Public, đặt sai tên, lời mời đã hết hạn).
+# Mục "Repo truy cập được" của Buổi 0 sẽ bị ✗ cho các repo này.
+them_repo      = ["Thinhdc25v7x236/ct482-dc25v7x236", "nhinna25v7x227-art/ct402-na25v7x227"]
 thu_muc_bai    = "bai-nop"               # nơi clone repo sinh viên
 thu_muc_ket_qua = "ket-qua"
 du_lieu        = "../../data"            # data/ của repo (5 triệu dòng, seed 42)

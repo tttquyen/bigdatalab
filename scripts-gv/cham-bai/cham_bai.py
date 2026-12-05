@@ -73,8 +73,13 @@ def dong_bo(c, nhan_loi_moi):
             name = inv["repository"]["full_name"]
             if tt in name.lower():
                 api(f"/user/repository_invitations/{inv['id']}", tok, method="PATCH"); print("Đã nhận lời mời:", name)
-    repos = [r for r in api("/user/repos?affiliation=collaborator&per_page=100", tok)
+    repos = [dict(r, collab=True) for r in api("/user/repos?affiliation=collaborator&per_page=100", tok)
              if tt in r["full_name"].lower() and r["full_name"] not in c["bo_qua"]]
+    co = {r["full_name"].lower() for r in repos}
+    for full in c.get("them_repo", []):  # repo đọc được nhưng GV chưa là collaborator (Public, sai tên, lời mời hết hạn)
+        if full.lower() in co: continue
+        try: repos.append(dict(api(f"/repos/{full}", tok), collab=False))
+        except urllib.error.HTTPError as e: print(f"  Không đọc được {full}: HTTP {e.code} (repo Private và chưa mời GV?)")
     c["thu_muc_bai"].mkdir(parents=True, exist_ok=True)
     ds = []
     def mot(r):
@@ -85,7 +90,7 @@ def dong_bo(c, nhan_loi_moi):
                 git(["fetch", "-q", "origin"], cwd=d, tok=tok); p = git(["reset", "-q", "--hard", "origin/HEAD"], cwd=d)
         else:
             p = git(["clone", "-q", r["clone_url"], str(d)], tok=tok)
-        return {"repo": r["full_name"], "private": r["private"], "pushed_at": r["pushed_at"],
+        return {"repo": r["full_name"], "private": r["private"], "pushed_at": r["pushed_at"], "collab": r["collab"],
                 "ok": p.returncode == 0, "loi": p.stderr.strip()[-200:]}
     with cf.ThreadPoolExecutor(8) as ex:
         ds = list(ex.map(mot, repos))
@@ -127,7 +132,7 @@ def tre_han(c, buoi, ci, push):
 def cham_buoi0(c, sv):
     d = sv["dir"]; ms = sv["mssv_repo"]
     f = d / "src/lab00/thong-tin.txt"; kq = {}
-    kq["repo_truy_cap"] = (True, "GV đọc được repo (đã là collaborator)")
+    kq["repo_truy_cap"] = (sv["collab"], "GV là collaborator" if sv["collab"] else "GV chưa là collaborator (chỉ đọc được vì repo Public) — mời lại GV")
     kq["repo_rieng_tu"] = (bool(sv["private"]), "Private" if sv["private"] else "repo đang Public — yêu cầu chuyển Private")
     kq["ten_repo_dung"] = (bool(re.fullmatch(r"ct482[-_]+" + re.escape(ms.lower()), sv["repo"].split("/")[1].lower())) if ms else False,
                            f"tên repo {sv['repo'].split('/')[1]} (mẫu ct482-<MSSV>)" if ms else "không tìm thấy MSSV trong tên repo")
@@ -313,7 +318,7 @@ def cham(c, ds_buoi, co_gio_push):
     for x in ds:
         if not x["ok"] or x["repo"] in c["bo_qua"]: continue
         ms = mssv_tu_ten(x["repo"].split("/")[1])
-        svs.append({"repo": x["repo"], "private": x["private"], "dir": c["thu_muc_bai"] / ten_thu_muc(x["repo"]),
+        svs.append({"repo": x["repo"], "private": x["private"], "collab": x.get("collab", True), "dir": c["thu_muc_bai"] / ten_thu_muc(x["repo"]),
                     "mssv_repo": ms, "mssv": ms or x["repo"].split("/")[1], "ho_ten": ""})
     for sv in svs: cham_buoi0(c, sv)  # lấy họ tên từ thong-tin.txt cho mọi buổi
     dem = {}
