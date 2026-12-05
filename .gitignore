@@ -9,3 +9,7 @@ downloads/*
 __pycache__/
 *.pyc
 .venv/
+
+# Bộ chấm của GV: bài nộp và kết quả chứa dữ liệu sinh viên — không commit
+scripts-gv/cham-bai/bai-nop
+scripts-gv/cham-bai/ket-qua/

@@ -9,7 +9,9 @@
   "name": "CT482 – Xử lý dữ liệu lớn",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // gh: GV nhận lời mời collaborator, thu bài, chạy scripts-gv/cham-bai (codespace tạo mới hoặc Rebuild mới có)
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
 
   // Codespaces chọn máy nhỏ nhất thoả mãn yêu cầu này: 2 nhân / 8 GB RAM / 32 GB đĩa.
