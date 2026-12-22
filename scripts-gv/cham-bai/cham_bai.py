@@ -329,6 +329,8 @@ def cham(c, ds_buoi, co_gio_push):
     for b in ds_buoi:
         hamcham = {0: cham_buoi0, 1: cham_buoi1, 2: lambda c_, s_: cham_buoi2(c_, s_, da)}[b]
         print(f"Chấm Buổi {b}: {len(svs)} repo ...")
+        for sv in svs:  # xoá giá trị của buổi trước (bài chưa nộp không ghi lại các khoá này)
+            for k in ("mo_rong", "thieu", "thoi_gian_chay"): sv.pop(k, None)
         with cf.ThreadPoolExecutor(c["so_luong_song_song"] if b == 2 else 8) as ex:
             res = list(ex.map(lambda s: (s, *hamcham(c, s)), svs))
         trong_so = c["diem"][f"buoi{b}"]; rows = []
