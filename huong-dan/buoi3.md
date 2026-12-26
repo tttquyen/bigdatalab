@@ -1416,6 +1416,8 @@ src/lab03/<các tệp .sql và báo cáo của bạn>
 | Học tiếp trong vòng 2 tuần, dòng *Đĩa Docker* của `lab status` dưới 12 GB | **Stop codespace** |
 | Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB trở lên (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra như trên, rồi **Delete** |
 
+Xem *Đĩa Docker* bằng `lab status`; xem quota đã dùng trong tháng ở **Settings → Billing and licensing → Usage** trên github.com (lọc *Codespaces*, mục *Storage*).
+
 **Nếu xoá sau buổi này sẽ mất:** Database `retail_dw`, các bảng ORC/Parquet và metadata Hive. Buổi 4 trở đi không dùng các bảng này; muốn có lại thì chạy lại các tệp `.sql`. Đây là buổi chiếm đĩa nhiều nhất (đỉnh khoảng 16 GB), nên tài khoản Free nên **xoá sau buổi này**.
 
 > 💡 Cách xoá, tạo lại codespace và lấy bài khi hết quota: xem [Buổi 0, Bước 17](buoi0-dang-ky-va-chuan-bi.md).

@@ -954,6 +954,8 @@ src/lab01/ket_qua_blocksize.csv
 | Học tiếp trong vòng 2 tuần, dòng *Đĩa Docker* của `lab status` dưới 12 GB | **Stop codespace** |
 | Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB trở lên (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra như trên, rồi **Delete** |
 
+Xem *Đĩa Docker* bằng `lab status`; xem quota đã dùng trong tháng ở **Settings → Billing and licensing → Usage** trên github.com (lọc *Codespaces*, mục *Storage*).
+
 **Nếu xoá sau buổi này sẽ mất:** Các tệp trên HDFS, trong đó có `/user/student/lab01`. Buổi 2 tự đưa lại dữ liệu lên HDFS ở phần chuẩn bị, không cần giữ. Riêng Bước 20 cần dữ liệu cũ, nên làm xong Bước 20 rồi mới xoá.
 
 > 💡 Cách xoá, tạo lại codespace và lấy bài khi hết quota: xem [Buổi 0, Bước 17](buoi0-dang-ky-va-chuan-bi.md).
