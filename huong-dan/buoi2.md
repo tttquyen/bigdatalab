@@ -1258,6 +1258,43 @@ A  src/lab02/wordcount/wordcount.jar
 
 > ⚠️ Đóng tab trình duyệt **không** dừng codespace ngay; codespace chỉ tự dừng sau 30 phút không thao tác và vẫn tính quota trong 30 phút đó.
 
+### Kiểm tra trước khi dừng hoặc xoá codespace
+
+Dừng (**Stop**) giữ nguyên mọi thứ nhưng vẫn tính dung lượng lưu trữ. Xoá (**Delete**) ngừng tính dung lượng nhưng mất hẳn những gì chưa push. Sau khi push, chạy:
+
+<!-- shell: Terminal codespace -->
+```bash
+git status --short --ignored
+git log --branches --not --remotes --oneline
+git stash list
+git fetch -q && git ls-tree -r --name-only origin/main src/lab02
+```
+
+**Kết quả mong đợi** (tên tệp bài làm của bạn có thể khác):
+
+```text
+!! data/products.csv
+!! data/retail_transactions.csv
+...
+src/lab02/streaming/mapper_join.py
+...
+src/lab02/wordcount/WordCount.java
+```
+
+- Dòng bắt đầu bằng `??`, `M` hoặc `A`: tệp **chưa lưu** lên GitHub. Làm lại `git add`, `git commit`, `git push`.
+- Dòng `!!`: tệp bị `.gitignore` bỏ qua, **không** lên GitHub. `data/` sinh lại được; tệp khác cần giữ thì bấm chuột phải trong Explorer → **Download**.
+- `git log` và `git stash list` phải không in gì. Có dòng nào nghĩa là còn commit chưa push hoặc thay đổi đang cất tạm (`git stash pop` để lấy ra).
+- Lệnh cuối liệt kê những tệp **đã có trên GitHub**. Phải thấy `WordCount.java` và các tệp `.py` trong `streaming/`: đây là phần được chấm tự động. Log và Counter dùng cho báo cáo cần chép ra trước.
+
+| Tình huống | Nên làm |
+|---|---|
+| Học tiếp trong vòng 2 tuần, dòng *Đĩa Docker* của `lab status` dưới 12 GB | **Stop codespace** |
+| Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB trở lên (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra như trên, rồi **Delete** |
+
+**Nếu xoá sau buổi này sẽ mất:** `/data/raw`, các thư mục output trên HDFS và lịch sử job. Buổi 3 tự đưa lại dữ liệu lên HDFS ở Bước 3.
+
+> 💡 Cách xoá, tạo lại codespace và lấy bài khi hết quota: xem [Buổi 0, Bước 17](buoi0-dang-ky-va-chuan-bi.md).
+
 ## Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |

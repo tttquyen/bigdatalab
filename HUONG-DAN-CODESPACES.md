@@ -45,7 +45,7 @@ Cấu hình nằm trong thư mục `.devcontainer/`. Cùng cấu hình này cũn
    Khi mở lại codespace, dịch vụ bổ sung còn bật từ lần trước được tự tắt (`KEEP_EXTRAS=0` trong `.devcontainer/cau-hinh.env`).
    Giảng viên sửa lỗi môi trường trên repo gốc → sinh viên gõ `lab update` để nhận bản mới (repo tạo từ template không tự cập nhật).
 4. Web UI: tab **PORTS** cạnh TERMINAL → biểu tượng quả địa cầu; hoặc bấm link từ `lab ui`.
-5. Cuối buổi: `git add src && git commit -m "Lab N" && git push`, rồi **dừng codespace** (github.com/codespaces → `...` → *Stop codespace*) để không tốn quota.
+5. Cuối buổi: `git add src && git commit -m "Lab N" && git push`, rồi **dừng codespace** (github.com/codespaces → `...` → *Stop codespace*) để không tốn core-hour. Codespace đã dừng vẫn tính dung lượng lưu trữ: nghỉ hơn 2 tuần hoặc xong học phần thì kiểm tra đã push đủ rồi xoá, xem [Buổi 0, Bước 17](huong-dan/buoi0-dang-ky-va-chuan-bi.md).
 
 ## 5. Quota và lựa chọn cấu hình máy
 
