@@ -175,6 +175,22 @@ b2312346 2026-11-12 10:44:52 +0700 Buoi 1
 
 Thư mục bài từng buổi: `src/lab01` ... `src/lab07`. Thời điểm commit dùng để kiểm tra nộp đúng hạn.
 
+### Bước 10b: Sao lưu kết quả chấm trước khi xoá codespace của GV
+
+`scripts-gv/cham-bai/ket-qua/` (bảng điểm, phản hồi, log chấm) bị `.gitignore` bỏ qua nên GitHub báo *No changes* dù chưa được lưu ở đâu khác. Xoá codespace là mất. Sau **mỗi lần chấm**:
+
+<!-- shell: Terminal codespace (giảng viên, ở thư mục gốc của repo) -->
+```bash
+tar czf data/ket-qua-ct482.tar.gz -C scripts-gv/cham-bai ket-qua
+tar tzf data/ket-qua-ct482.tar.gz | head
+```
+
+Trong Explorer, bấm chuột phải vào `data/ket-qua-ct482.tar.gz` → **Download**, mở thử trên máy, rồi mới xoá codespace. `bai-nop/` không cần sao lưu vì tải lại được từ repo sinh viên bằng `cham_bai.py dong-bo`.
+
+> ⚠️ Không commit tệp này: repo `bigdatalab` là Public, điểm sinh viên sẽ bị lộ. *Export changes to a branch* cũng không lấy được `ket-qua/`.
+
+> 💡 Khi hết quota lưu trữ, codespace bị khoá đến kỳ sau nhưng dữ liệu vẫn còn. Chờ reset, tải `ket-qua/` về rồi mới xoá.
+
 ### Bước 11: Theo dõi quota của lớp
 
 GV không xem được quota của tài khoản cá nhân sinh viên. Dặn sinh viên tự xem **Settings → Billing and licensing → Usage** và chụp màn hình khi hết quota. Ước tính tiêu thụ ở mục *Ghi chú từng buổi*.
@@ -257,7 +273,7 @@ Mọi số đếm, Counter, AUC... trùng với bài gốc chạy trên máy ph�
 | Sinh viên không thấy *Use this template* | Repo chưa bật Template | PHẦN 1, Bước 1 |
 | Bài làm của sinh viên lộ cho người khác | Sinh viên dùng Fork (luôn Public) | Tạo lại bằng template, chọn Private |
 | `git push` bị từ chối trong codespace | Sinh viên tạo codespace trên repo mẫu của GV | Tạo repo riêng rồi codespace mới |
-| Codespace báo hết quota giữa học kỳ | Để codespace chạy không dừng; nhiều codespace | Dặn Stop; xoá codespace thừa; phương án dự phòng |
+| Codespace báo hết quota giữa học kỳ | Để codespace chạy không dừng; nhiều codespace | Dặn Stop, kiểm tra push rồi xoá khi nghỉ dài (Buổi 0, Bước 17); xoá codespace thừa; phương án dự phòng |
 | Job Spark lỗi ngẫu nhiên / container bị `Exited (137)` | Bật nhiều dịch vụ bổ sung cùng lúc trên máy 8 GB | `lab stop-extras`; bật đúng dịch vụ của buổi; hoặc máy 4 nhân |
 | Codespace tự dừng giữa job dài | Idle timeout 30 phút | Tương tác định kỳ; hoặc tăng *Default idle timeout* tạm thời |
 | Link trong Web UI (`http://nodemanager1:8042/...`) không mở | Tên container chỉ có nghĩa bên trong mạng Docker | Dùng link tương ứng từ `lab ui` |

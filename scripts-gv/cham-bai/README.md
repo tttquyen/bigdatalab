@@ -30,6 +30,22 @@ Kết quả nằm trong `ket-qua/`:
 
 `bai-nop/` và `ket-qua/` chứa dữ liệu sinh viên và đã nằm trong `.gitignore`, **không commit**. Máy 2 nhân chấm Buổi 2 mất khoảng 40–60 giây mỗi bài; máy nhiều nhân thì tăng `so_luong_song_song`.
 
+## Sao lưu kết quả trước khi xoá codespace
+
+`scripts-gv/cham-bai/ket-qua/` (bảng điểm, phản hồi, log chấm) bị `.gitignore` bỏ qua nên GitHub báo *No changes* dù chưa được lưu ở đâu khác. Xoá codespace là mất. Sau **mỗi lần chấm**:
+
+<!-- shell: Terminal codespace (giảng viên, ở thư mục gốc của repo) -->
+```bash
+tar czf data/ket-qua-ct482.tar.gz -C scripts-gv/cham-bai ket-qua
+tar tzf data/ket-qua-ct482.tar.gz | head
+```
+
+Trong Explorer, bấm chuột phải vào `data/ket-qua-ct482.tar.gz` → **Download**, mở thử trên máy, rồi mới xoá codespace. `bai-nop/` không cần sao lưu vì tải lại được từ repo sinh viên bằng `cham_bai.py dong-bo`.
+
+> ⚠️ Không commit tệp này: repo `bigdatalab` là Public, điểm sinh viên sẽ bị lộ. *Export changes to a branch* cũng không lấy được `ket-qua/`.
+
+> 💡 Khi hết quota lưu trữ, codespace bị khoá đến kỳ sau nhưng dữ liệu vẫn còn. Chờ reset, tải `ket-qua/` về rồi mới xoá.
+
 ## An toàn
 
 - Mã của sinh viên chỉ chạy trong container `bigdata-lab` dùng một lần: không mạng (`--network none`), giới hạn RAM/CPU/số tiến trình, mỗi bước có giới hạn thời gian (vòng lặp vô hạn bị cắt và ghi `✗`).

@@ -1501,7 +1501,47 @@ git push
 
 > ⚠️ Đừng dùng `git add src/lab4` khi còn thư mục `src/lab4/__pycache__`: thư mục này (do Python trong container tạo ra) sẽ bị đưa lên repo. Xoá nó như ở Bước 21 hoặc chỉ `git add` các tệp `.py`.
 
-Cuối cùng dừng codespace để không tốn quota: trên https://github.com/codespaces bấm "..." cạnh codespace → "Stop codespace" (hoặc trong VS Code: Command Palette → "Codespaces: Stop Current Codespace"). Không chọn "Delete" — xoá codespace sẽ mất image, dữ liệu HDFS/HBase/MongoDB và các tệp chưa push.
+Cuối cùng dừng codespace để không tốn quota: trên https://github.com/codespaces bấm "..." cạnh codespace → "Stop codespace" (hoặc trong VS Code: Command Palette → "Codespaces: Stop Current Codespace"). Chỉ chọn "Delete" sau khi kiểm tra theo mục dưới — xoá codespace sẽ mất image, dữ liệu HDFS/HBase/MongoDB và các tệp chưa push.
+
+### Kiểm tra trước khi dừng hoặc xoá codespace
+
+Dừng (**Stop**) giữ nguyên mọi thứ nhưng vẫn tính dung lượng lưu trữ. Xoá (**Delete**) ngừng tính dung lượng nhưng mất hẳn những gì chưa push. Sau khi push, chạy:
+
+<!-- shell: Terminal codespace -->
+```bash
+git status --short --ignored
+git log --branches --not --remotes --oneline
+git stash list
+git fetch -q && git ls-tree -r --name-only origin/main src/lab4
+```
+
+**Kết quả mong đợi** (tên tệp bài làm của bạn có thể khác):
+
+```text
+!! data/products.csv
+!! data/retail_transactions.csv
+...
+src/lab4/csv_sang_jsonl.py
+...
+src/lab4/rowkey.py
+src/lab4/spark_mongo.py
+```
+
+- Dòng bắt đầu bằng `??`, `M` hoặc `A`: tệp **chưa lưu** lên GitHub. Làm lại `git add`, `git commit`, `git push`.
+- Dòng `!!`: tệp bị `.gitignore` bỏ qua, **không** lên GitHub. `data/` sinh lại được; tệp khác cần giữ thì bấm chuột phải trong Explorer → **Download**.
+- `git log` và `git stash list` phải không in gì. Có dòng nào nghĩa là còn commit chưa push hoặc thay đổi đang cất tạm (`git stash pop` để lấy ra).
+- Lệnh cuối liệt kê những tệp **đã có trên GitHub**. Lệnh gõ trong HBase shell và `mongosh` không tự lưu. Chép phần cần nộp vào báo cáo trước khi xoá.
+
+| Tình huống | Nên làm |
+|---|---|
+| Học tiếp trong vòng 2 tuần, dòng *Đĩa Docker* của `lab status` dưới 12 GB | **Stop codespace** |
+| Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB trở lên (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra như trên, rồi **Delete** |
+
+Xem *Đĩa Docker* bằng `lab status`; xem quota đã dùng trong tháng ở **Settings → Billing and licensing → Usage** trên github.com (lọc *Codespaces*, mục *Storage*).
+
+**Nếu xoá sau buổi này sẽ mất:** Bảng `iot_sensor_data` (HBase) và collection `retail.transactions` (MongoDB). Nếu định dùng chúng cho đồ án thì chỉ Stop; đã xoá thì phải nạp lại theo Phần 3 và Phần 5.
+
+> 💡 Cách xoá, tạo lại codespace và lấy bài khi hết quota: xem [Buổi 0, Bước 17](buoi0-dang-ky-va-chuan-bi.md).
 
 ## Lỗi thường gặp
 

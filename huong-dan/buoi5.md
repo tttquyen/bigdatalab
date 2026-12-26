@@ -1379,6 +1379,45 @@ Cuối cùng, dừng codespace để không tốn quota: github.com/codespaces �
 
 > ⚠️ Codespace tự dừng sau 30 phút không thao tác. Các job của buổi này đều ngắn (dài nhất khoảng 2 phút), nhưng nếu để PySpark shell mở rồi bỏ đi lâu, codespace dừng sẽ làm mất phiên shell và dữ liệu đã cache — khi quay lại chỉ cần mở lại shell (Bước 3) và chạy lại các khối lệnh cần thiết.
 
+### Kiểm tra trước khi dừng hoặc xoá codespace
+
+Dừng (**Stop**) giữ nguyên mọi thứ nhưng vẫn tính dung lượng lưu trữ. Xoá (**Delete**) ngừng tính dung lượng nhưng mất hẳn những gì chưa push. Sau khi push, chạy:
+
+<!-- shell: Terminal codespace -->
+```bash
+git status --short --ignored
+git log --branches --not --remotes --oneline
+git stash list
+git fetch -q && git ls-tree -r --name-only origin/main src/lab5
+```
+
+**Kết quả mong đợi** (tên tệp bài làm của bạn có thể khác):
+
+```text
+!! data/products.csv
+!! data/retail_transactions.csv
+...
+src/lab5/buoc_doanh_thu.py
+...
+src/lab5/schema_retail.py
+```
+
+- Dòng bắt đầu bằng `??`, `M` hoặc `A`: tệp **chưa lưu** lên GitHub. Làm lại `git add`, `git commit`, `git push`.
+- Dòng `!!`: tệp bị `.gitignore` bỏ qua, **không** lên GitHub. `data/` sinh lại được; tệp khác cần giữ thì bấm chuột phải trong Explorer → **Download**.
+- `git log` và `git stash list` phải không in gì. Có dòng nào nghĩa là còn commit chưa push hoặc thay đổi đang cất tạm (`git stash pop` để lấy ra).
+- Lệnh cuối liệt kê những tệp **đã có trên GitHub**. Lệnh gõ trong PySpark shell không tự lưu. Chép vào tệp `.py` trong `src/lab5` rồi push.
+
+| Tình huống | Nên làm |
+|---|---|
+| Học tiếp trong vòng 2 tuần, dòng *Đĩa Docker* của `lab status` dưới 12 GB | **Stop codespace** |
+| Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB trở lên (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra như trên, rồi **Delete** |
+
+Xem *Đĩa Docker* bằng `lab status`; xem quota đã dùng trong tháng ở **Settings → Billing and licensing → Usage** trên github.com (lọc *Codespaces*, mục *Storage*).
+
+**Nếu xoá sau buổi này sẽ mất:** Dữ liệu `/data/raw`, tệp Parquet và kết quả trên HDFS. **Giữa Tuần 10 và Tuần 11 chỉ Stop, không xoá**; nếu đã xoá thì làm lại Bước 2 trước khi học tiếp Tuần 11.
+
+> 💡 Cách xoá, tạo lại codespace và lấy bài khi hết quota: xem [Buổi 0, Bước 17](buoi0-dang-ky-va-chuan-bi.md).
+
 ## Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |

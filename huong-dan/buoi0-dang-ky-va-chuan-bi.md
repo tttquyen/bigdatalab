@@ -294,7 +294,7 @@ Codespace tự dừng sau **30 phút không thao tác**. Đóng tab trình duy�
 Mỗi buổi sau đó:
 1. Vào https://github.com/codespaces → bấm tên codespace → chờ 1–2 phút, cụm lõi tự bật lại (dữ liệu HDFS, Hive, Kafka... vẫn còn).
 2. `lab status` → làm bài theo hướng dẫn của buổi; bật dịch vụ bổ sung khi bài yêu cầu (`lab hive`, `lab nosql`, `lab kafka`).
-3. Cuối buổi: `lab stop-extras` (nếu có bật), `git add src && git commit -m "Buoi N" && git push`, **Stop codespace**.
+3. Cuối buổi: `lab stop-extras` (nếu có bật), `git add src && git commit -m "Buoi N" && git push`, kiểm tra đã push đủ (Bước 17), **Stop codespace**.
 
 ### Bước 15: Chỉnh cài đặt Codespaces và theo dõi quota
 
@@ -319,6 +319,50 @@ Một buổi thực hành 3 giờ trên máy 2 nhân tốn 6 core-hour. 7 buổi
 
 Nếu máy có VS Code: cài tiện ích **GitHub Codespaces**, `Ctrl+Shift+P` → *Codespaces: Connect to Codespace*. Cụm vẫn chạy trên GitHub, máy chỉ hiển thị — giao diện mượt hơn trình duyệt, cổng Web UI tự chuyển về `http://localhost:<cổng>`.
 
+### Bước 17: Kiểm tra, xoá và tạo lại codespace
+
+Xoá codespace **không** xoá repo: bài đã push vẫn còn trên github.com. Những thứ mất hẳn là tệp chưa push, tệp bị `.gitignore` bỏ qua, và dữ liệu trong Docker (HDFS, Hive, HBase, MongoDB, Kafka).
+
+**1. Kiểm tra đã push đủ:**
+
+<!-- shell: Terminal codespace -->
+```bash
+git status --short --ignored
+git log --branches --not --remotes --oneline
+git stash list
+git fetch -q && git ls-tree -r --name-only origin/main src
+```
+
+**Kết quả mong đợi:** chỉ có các dòng `!! data/...`, sau đó là danh sách tệp bài làm đã có trên GitHub.
+
+- Dòng bắt đầu bằng `??`, `M` hoặc `A`: tệp **chưa lưu** lên GitHub. Làm lại `git add`, `git commit`, `git push`.
+- Dòng `!!`: tệp bị `.gitignore` bỏ qua, **không** lên GitHub. `data/` sinh lại được; tệp khác cần giữ thì bấm chuột phải trong Explorer → **Download**.
+- `git log` và `git stash list` phải không in gì. Có dòng nào nghĩa là còn commit chưa push hoặc thay đổi đang cất tạm (`git stash pop` để lấy ra).
+
+**2. Tải về những gì không nằm trong Git** (nếu cần giữ). Tệp trên HDFS phải lấy ra `data/` trước, ví dụ:
+
+<!-- shell: Terminal codespace -->
+```bash
+docker exec namenode hdfs dfs -get -f /user/student/output /data/output_hdfs
+tar czf data/output_hdfs.tar.gz -C data output_hdfs
+```
+
+Trong Explorer, bấm chuột phải vào `data/output_hdfs.tar.gz` → **Download**, rồi mở thử trên máy.
+
+**3. Xoá:** mở repo trên github.com xem đủ tệp → vào https://github.com/codespaces → `...` cạnh đúng codespace → **Delete**. Thao tác này không hoàn tác được.
+
+**4. Tạo lại khi cần:** làm lại Bước 8 trên repo `ct482-<MSSV>` (3–5 phút, tự sinh dữ liệu 5 triệu dòng), rồi gõ `lab buoi N`. Bài làm trong `src/` có sẵn; dữ liệu HDFS được đưa lên lại ở phần đầu của mỗi buổi.
+
+| Tình huống | Nên làm |
+|---|---|
+| Học tiếp trong vòng 2 tuần, *Đĩa Docker* trong `lab status` dưới 12 GB | **Stop codespace** |
+| Nghỉ hơn 2 tuần, *Đĩa Docker* từ 12 GB (16 GB nếu đã xác minh Education), hoặc quota Storage sắp hết | Kiểm tra rồi **Delete** |
+| Xong Buổi 7 và đã nộp bài | **Delete** |
+
+> 💡 Dung lượng tính theo GB × thời gian, **kể cả khi codespace đã dừng**: 14 GB để yên 30 ngày là hết 14 GB-tháng. Xoá codespace không làm giảm phần đã dùng trong tháng, chỉ ngừng tính thêm.
+
+> ⚠️ Hết quota, không mở được codespace mà còn bài chưa push: **đừng xoá**. Vào https://github.com/codespaces → `...` → **Export changes to a branch** để đưa thay đổi lên một nhánh mới, hoặc chờ quota reset đầu kỳ sau. Cách này không cứu được tệp bị `.gitignore` bỏ qua và dữ liệu trong Docker.
+
 ## Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |
@@ -330,7 +374,7 @@ Nếu máy có VS Code: cài tiện ích **GitHub Codespaces**, `Ctrl+Shift+P` �
 | `lab status` có container `(health: starting)` hoặc `Exited` | Cụm đang khởi động / thiếu RAM | Chờ 1 phút; vẫn lỗi thì `lab start` |
 | Mở link `lab ui` báo 404/502 | Dịch vụ chưa bật (vd. Hive) hoặc chưa sẵn sàng | Bật dịch vụ của buổi, chờ `healthy` rồi tải lại trang |
 | `git push` bị từ chối (`Permission denied`) | Đang mở codespace trên repo mẫu của giảng viên | Tạo repo riêng (Bước 7) và codespace mới từ repo đó |
-| Không mở được codespace, báo hết quota | Dùng hết core-hour hoặc vượt lưu trữ | Xoá codespace thừa; chờ tháng sau; báo giảng viên để dùng phương án dự phòng |
+| Không mở được codespace, báo hết quota | Dùng hết core-hour hoặc vượt lưu trữ | Còn bài chưa push thì **không xoá**, làm theo Bước 17. Xoá codespace thừa; chờ tháng sau; báo giảng viên để dùng phương án dự phòng |
 | Codespace “biến mất” | Không mở quá 30 ngày nên bị xoá tự động | Tạo codespace mới từ repo của mình (bài đã push vẫn còn), `lab data 5000000` |
 
 ## Câu hỏi kiểm tra
